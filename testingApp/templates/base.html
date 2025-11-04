@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Test Service BRANDPOL{% endblock %}</title>
+    <link href="/static/main.css" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="{% static 'brand.ico' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="{% url 'home' %}" class="navbar-brand">
+                <img src="{% static 'brand.ico' %}" alt="brand">
+                <i class="fas fa-graduation-cap"></i> Test Service BRANDPOL
+            </a>
+            <ul class="navbar-nav">
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'test_list' %}"><i class="fas fa-list"></i>Тесты</a></li>
+                    <li><a href="{% url 'attempts' %}"><i class="fas fa-history"></i>Мои попытки</a></li>
+                    <li><a href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i>Выйти</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}"><i class="fas fa-sign-in-alt"></i>Вход</a></li>
+                    <li><a href="{% url 'register' %}"><i class="fas fa-user-plus"></i>Регистрация</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="main-content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </div>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

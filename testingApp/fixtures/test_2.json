@@ -1,0 +1,143 @@
+[
+  {
+    "model": "testingApp.testModel",
+    "pk": 5,
+    "fields": {
+      "title": "Основы веб-разработки",
+      "description": "Тест по базовым концепциям фронтенд и бэкенд разработки.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 13,
+    "fields": {
+      "test": 5,
+      "text": "Какой язык используется для стилизации веб-страниц?"
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 14,
+    "fields": {
+      "test": 5,
+      "text": "Что такое API в веб-разработке?"
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 15,
+    "fields": {
+      "test": 5,
+      "text": "Какие из перечисленных технологий относятся к фронтенд разработке? (выбери все правильные)"
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 48,
+    "fields": {
+      "question": 13,
+      "text": "CSS",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 49,
+    "fields": {
+      "question": 13,
+      "text": "HTML",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 50,
+    "fields": {
+      "question": 13,
+      "text": "JavaScript",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 51,
+    "fields": {
+      "question": 13,
+      "text": "Python",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 52,
+    "fields": {
+      "question": 14,
+      "text": "Интерфейс программирования приложений для взаимодействия между системами",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 53,
+    "fields": {
+      "question": 14,
+      "text": "Тип базы данных",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 54,
+    "fields": {
+      "question": 14,
+      "text": "Язык программирования",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 55,
+    "fields": {
+      "question": 14,
+      "text": "Фреймворк для тестирования",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 56,
+    "fields": {
+      "question": 15,
+      "text": "React",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 57,
+    "fields": {
+      "question": 15,
+      "text": "Vue.js",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 58,
+    "fields": {
+      "question": 15,
+      "text": "Django",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 59,
+    "fields": {
+      "question": 15,
+      "text": "Angular",
+      "is_correct": true
+    }
+  }
+]

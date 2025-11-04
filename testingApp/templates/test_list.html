@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Список тестов{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1><i class="fas fa-clipboard-list"></i>Список тестов</h1>
+    </div>
+    
+    {% if tests %}
+        <div class="tests-grid">
+            {% for test in tests %}
+                <div class="test-card">
+                    <div class="test-header">
+                        <div class="test-info">
+                            <h3 class="test-title">{{ test.title }}</h3>
+                            <div class="test-status">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {% if test.description %}
+                        <div class="test-description">
+                            <p>{{ test.description }}</p>
+                        </div>
+                    {% endif %}
+                    
+                    <div class="test-stats">
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-number">{{ test.questions.count }}</span>
+                                <span class="stat-label">вопроса</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="test-actions">
+                        <a href="{% url 'test_detail' pk=test.pk %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play"></i> Начать тест
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">
+                <i class="fas fa-book-open"></i>
+            </div>
+            <h2>Нет доступных тестов</h2>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

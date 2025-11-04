@@ -1,0 +1,260 @@
+{% extends 'base.html' %}
+
+{% block title %}Результаты теста{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="results-header">
+        <div class="test-icon">
+            <i class="fas fa-chart-bar"></i>
+        </div>
+        <h1>Результаты теста</h1>
+        <h2 class="test-title">"{{ test.title }}"</h2>
+    </div>
+    
+    <div class="results-content">
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 3rem;">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));">
+                    <i class="fas fa-percentage"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ score|floatformat:1 }}%</div>
+                    <div class="stat-label">Общий результат</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #48bb78, #38a169);">
+                    <i class="fas fa-check-double"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">{{ right_answers }}/{{ questions_count }}</div>
+                    <div class="stat-label">Правильные ответы</div>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #ed8936, #dd6b20);">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <div class="stat-content">
+                    <div class="stat-number">
+                        {% widthratio right_answers questions_count 100 %}%
+                    </div>
+                    <div class="stat-label">Точность</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="attempts-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem;">
+            <div class="attempt-card">
+                <div class="attempt-header">
+                    <div class="test-icon" style="background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <div class="attempt-info">
+                        <h3 class="test-title">Прогресс выполнения</h3>
+                        <div class="attempt-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            Завершено: {{ attempt.end_time|date:"d.m.Y H:i" }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="attempt-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-check-circle" style="color: #48bb78;"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">Правильные ответы</span>
+                            <span class="detail-value">{{ right_answers }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-times-circle" style="color: #f56565;"></i>
+                        </div>
+                        <div class="detail-content">
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-chart-pie" style="color: #4299e1;"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">Общее количество</span>
+                            <span class="detail-value">{{ questions_count }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="attempt-card">
+                <div class="attempt-header">
+                    <div class="test-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="attempt-info">
+                        <h3 class="test-title">Визуализация результатов</h3>
+                        <div class="attempt-date">
+                            <i class="fas fa-analytics"></i>
+                            Статистика выполнения
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="score-card" style="margin: 1rem 0;">
+                    <div class="score-circle">
+                        <div class="score-value {% if score >= 80 %}excellent{% elif score >= 60 %}good{% elif score >= 40 %}average{% else %}poor{% endif %}" 
+                             style="width: 120px; height: 120px; font-size: 2rem;">
+                            {{ score|floatformat:0 }}%
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="performance-message" style="margin: 0;">
+                    {% if score >= 80 %}
+                        <div class="message excellent">
+                            <i class="fas fa-trophy"></i>
+                            <h4>Отлично выполнено!</h4>
+                            <p>Ваш результат выше среднего показателя</p>
+                        </div>
+                    {% elif score >= 60 %}
+                        <div class="message good">
+                            <i class="fas fa-medal"></i>
+                            <h4>Хорошая работа!</h4>
+                            <p>Стабильный результат с потенциалом роста</p>
+                        </div>
+                    {% elif score >= 40 %}
+                        <div class="message average">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>Неплохой старт</h4>
+                            <p>Есть базовое понимание материала</p>
+                        </div>
+                    {% else %}
+                        <div class="message poor">
+                            <i class="fas fa-seedling"></i>
+                            <h4>Начало пути</h4>
+                            <p>Рекомендуем повторить материал</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="tests-grid" style="grid-template-columns: 1fr; margin-top: 2rem;">
+            <div class="test-card">
+                <div class="test-header">
+                    <div class="test-icon" style="background: linear-gradient(135deg, #ed64a6, #d53f8c);">
+                        <i class="fas fa-analytics"></i>
+                    </div>
+                    <div class="test-info">
+                        <h3 class="test-title">Детальная аналитика</h3>
+                        <div class="test-status">
+                            <span style="color: var(--gray-light);">Подробный разбор выполнения</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="test-stats" style="justify-content: space-around; margin: 1.5rem 0;">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-bolt" style="color: #48bb78;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number">
+                                {% widthratio right_answers questions_count 100 %}%
+                            </span>
+                            <span class="stat-label">Эффективность</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-tachometer-alt" style="color: #ed8936;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number">
+                                {% if score >= 80 %}Высокий{% elif score >= 60 %}Средний{% elif score >= 40 %}Базовый{% else %}Начальный{% endif %}
+                            </span>
+                            <span class="stat-label">Уровень</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-trend-up" style="color: #4299e1;"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-number">
+                                {% if score >= 80 %}A{% elif score >= 60 %}B{% elif score >= 40 %}C{% else %}D{% endif %}
+                            </span>
+                            <span class="stat-label">Оценка</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="attempt-details" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-star" style="color: #ffd700;"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">Лучшая категория</span>
+                            <span class="detail-value">-</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-lightbulb" style="color: #a0aec0;"></i>
+                        </div>
+                        <div class="detail-content">
+                            <span class="detail-label">Область роста</span>
+                            <span class="detail-value">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions" style="margin-top: 3rem;">
+            <a href="{% url 'test_detail' pk=test.pk %}" class="btn btn-primary btn-lg">
+                <i class="fas fa-sync-alt"></i> Пройти тест снова
+            </a>
+            <a href="{% url 'attempts' %}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-history"></i> История попыток
+            </a>
+            <a href="{% url 'test_list' %}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-layer-group"></i> Все тесты
+            </a>
+        </div>
+
+        <div class="performance-message" style="margin-top: 2rem;">
+            <div class="message {% if score >= 80 %}excellent{% elif score >= 60 %}good{% elif score >= 40 %}average{% else %}poor{% endif %}">
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <i class="fas fa-{% if score >= 80 %}crown{% elif score >= 60 %}award{% elif score >= 40 %}book{% else %}heart{% endif %}"></i>
+                    <div>
+                        <h3>Рекомендации</h3>
+                        <p>
+                            {% if score >= 80 %}
+                                Вы освоили материал на отлично! Рекомендуем перейти к более сложным тестам.
+                            {% elif score >= 60 %}
+                                Хороший результат! Для улучшения рекомендуем повторить сложные темы.
+                            {% elif score >= 40 %}
+                                Неплохой результат! Рекомендуем уделить больше времени изучению материала.
+                            {% else %}
+                                Рекомендуем начать с основ и постепенно повышать сложность.
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

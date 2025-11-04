@@ -1,0 +1,425 @@
+[
+  {
+    "model": "testingApp.testModel",
+    "pk": 2,
+    "fields": {
+      "title": "Основы Python для начинающих",
+      "description": "Проверка базовых знаний синтаксиса и концепций языка Python.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "testingApp.testModel",
+    "pk": 3,
+    "fields": {
+      "title": "Сети и протоколы передачи данных",
+      "description": "Тест по основам сетевых технологий и интернет-протоколам.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "testingApp.testModel",
+    "pk": 4,
+    "fields": {
+      "title": "Основы баз данных и SQL",
+      "description": "Проверка знаний основных концепций баз данных и языка запросов SQL.",
+      "is_active": true
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 4,
+    "fields": {
+      "test": 2,
+      "text": "Какой оператор используется для вывода данных в Python?"
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 5,
+    "fields": {
+      "test": 2,
+      "text": "Какие из перечисленных типов данных являются изменяемыми (mutable) в Python? (выбери все правильные)"
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 6,
+    "fields": {
+      "test": 2,
+      "text": "Что выведет следующий код: print([i**2 for i in range(5)])?"
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 12,
+    "fields": {
+      "question": 4,
+      "text": "print()",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 13,
+    "fields": {
+      "question": 4,
+      "text": "echo()",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 14,
+    "fields": {
+      "question": 4,
+      "text": "output()",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 15,
+    "fields": {
+      "question": 4,
+      "text": "console.log()",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 16,
+    "fields": {
+      "question": 5,
+      "text": "list",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 17,
+    "fields": {
+      "question": 5,
+      "text": "dict",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 18,
+    "fields": {
+      "question": 5,
+      "text": "tuple",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 19,
+    "fields": {
+      "question": 5,
+      "text": "str",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 20,
+    "fields": {
+      "question": 6,
+      "text": "[0, 1, 4, 9, 16]",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 21,
+    "fields": {
+      "question": 6,
+      "text": "[1, 4, 9, 16, 25]",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 22,
+    "fields": {
+      "question": 6,
+      "text": "[0, 1, 2, 3, 4]",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 23,
+    "fields": {
+      "question": 6,
+      "text": "Ошибку выполнения",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 7,
+    "fields": {
+      "test": 3,
+      "text": "Какой протокол используется для передачи веб-страниц?"
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 8,
+    "fields": {
+      "test": 3,
+      "text": "Что такое IP-адрес?"
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 9,
+    "fields": {
+      "test": 3,
+      "text": "Какие из перечисленных портов используются по умолчанию для указанных сервисов? (выбери все правильные)"
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 24,
+    "fields": {
+      "question": 7,
+      "text": "HTTP",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 25,
+    "fields": {
+      "question": 7,
+      "text": "FTP",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 26,
+    "fields": {
+      "question": 7,
+      "text": "SMTP",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 27,
+    "fields": {
+      "question": 7,
+      "text": "TCP",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 28,
+    "fields": {
+      "question": 8,
+      "text": "Уникальный числовой идентификатор устройства в сети",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 29,
+    "fields": {
+      "question": 8,
+      "text": "Адрес электронной почты",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 30,
+    "fields": {
+      "question": 8,
+      "text": "Номер версии интернет-протокола",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 31,
+    "fields": {
+      "question": 8,
+      "text": "Пароль для доступа к Wi-Fi",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 32,
+    "fields": {
+      "question": 9,
+      "text": "HTTP - 80",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 33,
+    "fields": {
+      "question": 9,
+      "text": "SSH - 22",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 34,
+    "fields": {
+      "question": 9,
+      "text": "HTTPS - 443",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 35,
+    "fields": {
+      "question": 9,
+      "text": "MySQL - 25",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 10,
+    "fields": {
+      "test": 4,
+      "text": "Что означает аббревиатура SQL?"
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 11,
+    "fields": {
+      "test": 4,
+      "text": "Какая команда SQL используется для извлечения данных из таблицы?"
+    }
+  },
+  {
+    "model": "testingApp.questionModel",
+    "pk": 12,
+    "fields": {
+      "test": 4,
+      "text": "Что такое первичный ключ (primary key) в базе данных?"
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 36,
+    "fields": {
+      "question": 10,
+      "text": "Structured Query Language",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 37,
+    "fields": {
+      "question": 10,
+      "text": "Simple Question Language",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 38,
+    "fields": {
+      "question": 10,
+      "text": "Standard Query Logic",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 39,
+    "fields": {
+      "question": 10,
+      "text": "System Query Language",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 40,
+    "fields": {
+      "question": 11,
+      "text": "SELECT",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 41,
+    "fields": {
+      "question": 11,
+      "text": "GET",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 42,
+    "fields": {
+      "question": 11,
+      "text": "EXTRACT",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 43,
+    "fields": {
+      "question": 11,
+      "text": "FETCH",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 44,
+    "fields": {
+      "question": 12,
+      "text": "Уникальный идентификатор каждой записи в таблице",
+      "is_correct": true
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 45,
+    "fields": {
+      "question": 12,
+      "text": "Пароль для доступа к базе данных",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 46,
+    "fields": {
+      "question": 12,
+      "text": "Основной компьютер в сети баз данных",
+      "is_correct": false
+    }
+  },
+  {
+    "model": "testingApp.answerModel",
+    "pk": 47,
+    "fields": {
+      "question": 12,
+      "text": "Тип данных для хранения паролей",
+      "is_correct": false
+    }
+  }
+]
